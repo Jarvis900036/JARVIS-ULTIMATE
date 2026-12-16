@@ -3,251 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS Ultimate</title>
+<meta name="theme-color" content="#020817">
+<title>J.A.R.V.I.S. ULTIMATE</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020817;color:#d9f6ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ overflow-x:hidden;
 }
-
-body {
-  margin: 0;
-  background: #050b18;
-  color: #00eaff;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  min-height: 100vh;
-  padding: 25px 15px;
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:linear-gradient(rgba(0,180,255,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,180,255,.035) 1px,transparent 1px);
+ background-size:35px 35px;
 }
-
-h1 {
-  margin-top: 35px;
-  font-size: 35px;
-  letter-spacing: 5px;
-  text-shadow: 0 0 15px #00eaff;
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 6%;border-bottom:1px solid #087ca5;
+ position:relative;z-index:1;
 }
-
-.circle {
-  width: 190px;
-  height: 190px;
-  border: 3px solid #00eaff;
-  border-radius: 50%;
-  margin: 55px auto 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 65px;
-  box-shadow: 0 0 25px #00eaff,
-              inset 0 0 25px #00eaff;
+.logo{color:#27dfff;font-size:22px;font-weight:bold;letter-spacing:3px}
+.status{color:#43ffb0;font-size:12px}
+main{max-width:1000px;margin:auto;padding:25px 16px;position:relative}
+h1{text-align:center;letter-spacing:5px;color:#36dfff;font-size:30px}
+.subtitle{text-align:center;color:#6ba9bd;font-size:12px;letter-spacing:3px}
+.reactor{
+ width:220px;height:220px;border-radius:50%;
+ margin:30px auto;display:grid;place-items:center;
+ border:2px solid #15cfff;
+ box-shadow:0 0 20px #008cff, inset 0 0 25px #007baf;
+ position:relative;animation:pulse 3s infinite;
 }
-
-.listening {
-  animation: glow 1s infinite alternate;
+.reactor:before,.reactor:after{
+ content:"";position:absolute;border-radius:50%;
+ border:2px dashed #35dfff;inset:12px;
+ animation:spin 12s linear infinite;
 }
-
-@keyframes glow {
-  from { box-shadow: 0 0 15px #00eaff; }
-  to { box-shadow: 0 0 55px #00eaff; }
+.reactor:after{inset:28px;animation-direction:reverse;animation-duration:8s}
+.core{
+ width:95px;height:95px;border-radius:50%;
+ background:radial-gradient(circle,#fff,#26dfff 35%,#0063a8 70%);
+ box-shadow:0 0 35px #00cfff;
 }
-
-button {
-  background: #00eaff;
-  border: none;
-  padding: 16px 28px;
-  border-radius: 30px;
-  font-size: 17px;
-  font-weight: bold;
-  margin: 10px;
-  color: #00111b;
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 40px #00cfff,inset 0 0 40px #007baf}}
+.panel{
+ background:rgba(5,30,52,.88);
+ border:1px solid #087ca5;border-radius:12px;
+ padding:18px;margin:15px 0;
+ box-shadow:0 0 15px #00334d;
 }
-
-#status {
-  margin: 25px;
-  font-size: 17px;
+.panel h3{color:#29dfff;margin-top:0}
+#output{
+ height:250px;overflow-y:auto;
+ font-size:14px;line-height:1.6;
 }
-
-#output {
-  color: white;
-  font-size: 16px;
-  margin: 20px auto;
-  max-width: 400px;
-  min-height: 60px;
-  line-height: 1.6;
+.message{padding:9px 12px;margin:8px 0;border-radius:8px}
+.jarvis{background:#07314a;color:#8deaff}
+.user{background:#103c37;color:#a8ffcf;text-align:right}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{
+ background:#063452;color:#4de4ff;border:1px solid #12bce9;
+ padding:13px 17px;border-radius:8px;
+ cursor:pointer;font-weight:bold;
 }
-
-small {
-  color: #668899;
+button:active{background:#087da5}
+.mic{background:#006c99;color:white}
+input{
+ width:100%;padding:14px;border-radius:8px;
+ background:#031426;color:white;border:1px solid #1689ae;
+ outline:none;font-size:15px;
 }
+.inputrow{display:flex;gap:8px;margin-top:12px}
+.inputrow input{flex:1;min-width:0}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.stat{
+ padding:15px;background:#062039;border:1px solid #075477;
+ border-radius:9px;text-align:center;
+}
+.stat strong{display:block;color:#36dcff;font-size:20px;margin-bottom:7px}
+small{color:#83aebd}
+footer{text-align:center;padding:25px;color:#527b8e;font-size:11px}
 </style>
 </head>
 
 <body>
+<header>
+ <div class="logo">J.A.R.V.I.S.</div>
+ <div class="status" id="status">● SYSTEM ONLINE</div>
+</header>
 
-<h1>J.A.R.V.I.S</h1>
-<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+<main>
+ <h1>JARVIS ULTIMATE</h1>
+ <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
 
-<div class="circle" id="orb">◉</div>
+ <div class="reactor"><div class="core"></div></div>
 
-<div id="status">SYSTEM READY</div>
+ <div class="controls">
+  <button class="mic" onclick="listen()">🎙 ACTIVATE VOICE</button>
+  <button onclick="stopVoice()">🔇 STOP VOICE</button>
+  <button onclick="greet()">⚡ SYSTEM CHECK</button>
+ </div>
 
-<button onclick="startJarvis()">🎤 START JARVIS</button>
-<button onclick="stopJarvis()">STOP</button>
+ <div class="panel">
+  <h3>◈ SYSTEM DASHBOARD</h3>
+  <div class="grid">
+   <div class="stat"><strong id="clock">--:--:--</strong><small>LOCAL TIME</small></div>
+   <div class="stat"><strong id="date">--</strong><small>DATE</small></div>
+   <div class="stat"><strong>ONLINE</strong><small>INTERFACE STATUS</small></div>
+   <div class="stat"><strong id="voiceStatus">READY</strong><small>VOICE ENGINE</small></div>
+  </div>
+ </div>
 
-<div id="output">Hello! I am JARVIS. Press Start to talk.</div>
+ <div class="panel">
+  <h3>◈ J.A.R.V.I.S. COMMUNICATION</h3>
+  <div id="output">
+   <div class="message jarvis">
+    J.A.R.V.I.S.: Good day! All interface systems are operational.
+    I am ready to assist you with your GitHub project.
+   </div>
+  </div>
+  <div class="inputrow">
+   <input id="command" placeholder="Ask JARVIS anything about GitHub..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="sendMessage()">SEND</button>
+  </div>
+ </div>
 
-<small>ANDROID VOICE ASSISTANT • VERSION 1.0</small>
+ <div class="panel">
+  <h3>◈ QUICK COMMANDS</h3>
+  <div class="controls">
+   <button onclick="ask('How do I save my code?')">SAVE CODE</button>
+   <button onclick="ask('How do I deploy my website?')">DEPLOY</button>
+   <button onclick="ask('What is a GitHub repository?')">REPOSITORY</button>
+   <button onclick="ask('How do I open my live website?')">LIVE WEBSITE</button>
+   <button onclick="ask('How do I edit index.html?')">EDIT HTML</button>
+   <button onclick="ask('How do I troubleshoot GitHub Pages?')">TROUBLESHOOT</button>
+  </div>
+ </div>
+</main>
+
+<footer>J.A.R.V.I.S. ULTIMATE // PERSONAL ASSISTANT INTERFACE</footer>
 
 <script>
+const output=document.getElementById("output");
+const command=document.getElementById("command");
+let recognition=null;
+let listening=false;
 
-const statusText = document.getElementById("status");
-const output = document.getElementById("output");
-const orb = document.getElementById("orb");
-
-const SpeechRecognition =
-window.SpeechRecognition ||
-window.webkitSpeechRecognition;
-
-let recognition;
-let active = false;
-
-function speak(text) {
-  output.innerText = text;
-
-  window.speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "en-US";
-  speech.rate = 0.95;
-  speech.pitch = 0.85;
-
-  speech.onend = () => {
-    if (active) {
-      statusText.innerText = "LISTENING...";
-      setTimeout(listenAgain, 400);
-    }
-  };
-
-  window.speechSynthesis.speak(speech);
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=(type==="user"?"YOU: ":"J.A.R.V.I.S.: ")+text;
+ output.appendChild(div);
+ output.scrollTop=output.scrollHeight;
 }
 
-function startJarvis() {
-  if (!SpeechRecognition) {
-    speak("Sorry, speech recognition is not supported in this browser.");
-    return;
-  }
-
-  active = true;
-
-  speak("Hello sir. JARVIS system is online.");
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="en-IN";
+ speech.rate=1;
+ speech.pitch=0.95;
+ speechSynthesis.speak(speech);
 }
 
-function listenAgain() {
-  if (!active) return;
-
-  if (!recognition) {
-    recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-
-    recognition.onresult = function(event) {
-      const command =
-      event.results[0][0].transcript.toLowerCase();
-
-      output.innerText = "You: " + command;
-      processCommand(command);
-    };
-
-    recognition.onerror = function() {
-      statusText.innerText = "VOICE ERROR - RETRYING";
-      setTimeout(listenAgain, 1500);
-    };
-
-    recognition.onend = function() {
-      if (active && !window.speechSynthesis.speaking) {
-        setTimeout(listenAgain, 700);
-      }
-    };
-  }
-
-  try {
-    recognition.start();
-    statusText.innerText = "LISTENING...";
-    orb.classList.add("listening");
-  } catch(e) {
-    statusText.innerText = "PLEASE WAIT...";
-  }
+function reply(text){
+ addMessage(text,"jarvis");
+ speak(text);
 }
 
-function processCommand(command) {
-
-  if (command.includes("stop jarvis") ||
-      command.includes("goodbye")) {
-    stopJarvis();
-    speak("Goodbye sir. Shutting down.");
-    return;
-  }
-
-  if (command.includes("hello")) {
-    speak("Hello sir. How can I help you?");
-  }
-
-  else if (command.includes("your name")) {
-    speak("I am JARVIS, your personal assistant.");
-  }
-
-  else if (command.includes("time")) {
-    const time = new Date().toLocaleTimeString();
-    speak("The current time is " + time);
-  }
-
-  else if (command.includes("date")) {
-    const date = new Date().toDateString();
-    speak("Today's date is " + date);
-  }
-
-  else if (command.includes("open youtube")) {
-    speak("Opening YouTube.");
-    setTimeout(() => {
-      window.location.href = "https://youtube.com";
-    }, 1200);
-  }
-
-  else if (command.includes("open google")) {
-    speak("Opening Google.");
-    setTimeout(() => {
-      window.location.href = "https://google.com";
-    }, 1200);
-  }
-
-  else if (command.includes("how are you")) {
-    speak("I am functioning perfectly, sir.");
-  }
-
-  else if (command.includes("who created you")) {
-    speak("You are my creator, sir.");
-  }
-
-  else {
-    speak("I don't know that command yet, sir.");
-  }
+function ask(text){
+ command.value=text;
+ sendMessage();
 }
 
-function stopJarvis() {
-  active = false;
-
-  if (recognition) {
-    recognition.onend = null;
-    recognition.stop();
-  }
-
-  window.speechSynthesis.cancel();
-
-  orb.classList.remove("listening");
-  statusText.innerText = "SYSTEM STOPPED";
+function sendMessage(){
+ const text=command.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ command.value="";
+ processCommand(text);
 }
 
+function processCommand(text){
+ const q=text.toLowerCase();
+
+ if(q.includes("hello")||q.includes("hi jarvis")){
+  reply("Hello! I am JARVIS. How may I assist you today?");
+ }
+ else if(q.includes("save")||q.includes("commit")){
+  reply("To save your code, open index.html in your GitHub repository, tap the pencil icon, make your changes, select Commit changes, enter a commit message, and confirm the commit.");
+ }
+ else if(q.includes("deploy")||q.includes("publish")){
+  reply("Open your repository Settings, select Pages, choose Deploy from a branch, select main and root, and press Save. Wait for the deployment to finish.");
+ }
+ else if(q.includes("repository")){
+  reply("A GitHub repository is a place where your project files and code are stored. Your JARVIS project is in your JARVIS ULTIMATE repository.");
+ }
+ else if(q.includes("live website")||q.includes("open my website")){
+  reply("After GitHub Pages deployment succeeds, visit your repository Settings, then Pages, and tap Visit site.");
+ }
+ else if(q.includes("index.html")||q.includes("edit html")){
+  reply("Open your repository, tap index.html, then tap the pencil icon to edit your website code.");
+ }
+ else if(q.includes("troubleshoot")||q.includes("error")){
+  reply("Check the Actions tab for deployment errors. Confirm that index.html is in the root folder and that GitHub Pages uses the main branch.");
+ }
+ else if(q.includes("time")){
+  reply("The current time is "+new Date().toLocaleTimeString());
+ }
+ else if(q.includes("date")){
+  reply("Today is "+new Date().toLocaleDateString());
+ }
+ else if(q.includes("who are you")||q.includes("your name")){
+  reply("I am JARVIS, your personal digital assistant interface.");
+ }
+ else if(q.includes("thank")){
+  reply("Always happy to help. At your service!");
+ }
+ else if(q.includes("help")){
+  reply("I can guide you through saving code, editing HTML, GitHub repositories, GitHub Pages deployment and basic troubleshooting. Try one of the quick commands.");
+ }
+ else{
+  reply("I do not have an answer for that yet. I can currently help with GitHub saving, editing, repositories, deployment and troubleshooting. For other questions, connect a secure AI backend.");
+ }
+}
+
+function greet(){
+ reply("System check complete. The JARVIS interface is online. Voice and GitHub guidance modules are ready.");
+}
+
+function listen(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  reply("Voice recognition is not supported by this browser. Please try a supported browser or use the text box.");
+  return;
+ }
+ if(listening){
+  recognition.stop();
+  return;
+ }
+ recognition=new SpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ recognition.onstart=()=>{
+  listening=true;
+  document.getElementById("voiceStatus").textContent="LISTENING";
+  document.getElementById("status").textContent="● LISTENING";
+ };
+ recognition.onresult=(event)=>{
+  command.value=event.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=()=>{
+  document.getElementById("status").textContent="● VOICE ERROR";
+ };
+ recognition.onend=()=>{
+  listening=false;
+  document.getElementById("voiceStatus").textContent="READY";
+  document.getElementById("status").textContent="● SYSTEM ONLINE";
+ };
+ recognition.start();
+}
+
+function stopVoice(){
+ if(recognition&&listening)recognition.stop();
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=now.toLocaleTimeString();
+ document.getElementById("date").textContent=now.toLocaleDateString();
+}
+updateClock();
+setInterval(updateClock,1000);
 </script>
-
 </body>
 </html>
