@@ -1,290 +1,596 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#020817">
-<title>J.A.R.V.I.S. ULTIMATE</title>
-
+<title>J.A.R.V.I.S. ULTRA AI</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#020817;color:#d9f6ff;
- font-family:Arial,sans-serif;min-height:100vh;
- overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:linear-gradient(rgba(0,180,255,.035) 1px,transparent 1px),
- linear-gradient(90deg,rgba(0,180,255,.035) 1px,transparent 1px);
- background-size:35px 35px;
+ margin:0;background:#020817;color:#e1faff;
+ font-family:Arial,sans-serif;
+ background-image:linear-gradient(#00dfff08 1px,transparent 1px),linear-gradient(90deg,#00dfff08 1px,transparent 1px);
+ background-size:32px 32px
 }
 header{
- display:flex;justify-content:space-between;align-items:center;
- padding:18px 6%;border-bottom:1px solid #087ca5;
- position:relative;z-index:1;
+ position:sticky;top:0;z-index:5;background:#030d1a;
+ border-bottom:1px solid #087d9f;padding:16px;
+ display:flex;justify-content:space-between;align-items:center
 }
-.logo{color:#27dfff;font-size:22px;font-weight:bold;letter-spacing:3px}
-.status{color:#43ffb0;font-size:12px}
-main{max-width:1000px;margin:auto;padding:25px 16px;position:relative}
-h1{text-align:center;letter-spacing:5px;color:#36dfff;font-size:30px}
-.subtitle{text-align:center;color:#6ba9bd;font-size:12px;letter-spacing:3px}
+.logo{font-size:20px;font-weight:bold;letter-spacing:3px;color:#24dcff}
+.status{font-size:11px;color:#4affb0}
+main{max-width:1000px;margin:auto;padding:18px}
+h1{text-align:center;color:#28dcff;letter-spacing:5px}
+.sub{text-align:center;color:#729db0;font-size:11px;letter-spacing:3px}
 .reactor{
- width:220px;height:220px;border-radius:50%;
- margin:30px auto;display:grid;place-items:center;
- border:2px solid #15cfff;
- box-shadow:0 0 20px #008cff, inset 0 0 25px #007baf;
- position:relative;animation:pulse 3s infinite;
+ width:185px;height:185px;border:2px solid #20dfff;
+ border-radius:50%;margin:25px auto;display:grid;
+ place-items:center;position:relative;
+ box-shadow:0 0 25px #00cfff,inset 0 0 25px #007da5;
+ animation:pulse 3s infinite
 }
 .reactor:before,.reactor:after{
- content:"";position:absolute;border-radius:50%;
- border:2px dashed #35dfff;inset:12px;
- animation:spin 12s linear infinite;
+ content:"";position:absolute;inset:12px;
+ border:2px dashed #20dfff;border-radius:50%;
+ animation:spin 12s linear infinite
 }
 .reactor:after{inset:28px;animation-direction:reverse;animation-duration:8s}
 .core{
- width:95px;height:95px;border-radius:50%;
- background:radial-gradient(circle,#fff,#26dfff 35%,#0063a8 70%);
- box-shadow:0 0 35px #00cfff;
+ width:75px;height:75px;border-radius:50%;
+ background:radial-gradient(circle,#fff,#20dfff 40%,#005c9c);
+ box-shadow:0 0 30px #00cfff
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{box-shadow:0 0 40px #00cfff,inset 0 0 40px #007baf}}
+@keyframes pulse{50%{box-shadow:0 0 45px #00cfff,inset 0 0 35px #0089b0}}
 .panel{
- background:rgba(5,30,52,.88);
- border:1px solid #087ca5;border-radius:12px;
- padding:18px;margin:15px 0;
- box-shadow:0 0 15px #00334d;
+ background:#071b2d;border:1px solid #087a9f;
+ border-radius:12px;padding:16px;margin:14px 0
 }
-.panel h3{color:#29dfff;margin-top:0}
-#output{
- height:250px;overflow-y:auto;
- font-size:14px;line-height:1.6;
-}
-.message{padding:9px 12px;margin:8px 0;border-radius:8px}
-.jarvis{background:#07314a;color:#8deaff}
-.user{background:#103c37;color:#a8ffcf;text-align:right}
-.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+h3{font-size:13px;color:#2cddff;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#0c2a40;padding:13px;border-radius:8px;text-align:center}
+.stat strong{display:block;color:#30dcff;font-size:18px;margin-bottom:6px}
+small{color:#86b3c3}
 button{
- background:#063452;color:#4de4ff;border:1px solid #12bce9;
- padding:13px 17px;border-radius:8px;
- cursor:pointer;font-weight:bold;
+ background:#082e48;color:#56e8ff;border:1px solid #0aa6d0;
+ padding:12px;border-radius:8px;font-weight:bold;cursor:pointer
 }
+button.primary{background:#006d94;color:white}
 button:active{background:#087da5}
-.mic{background:#006c99;color:white}
-input{
- width:100%;padding:14px;border-radius:8px;
- background:#031426;color:white;border:1px solid #1689ae;
- outline:none;font-size:15px;
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+#chat{
+ height:270px;overflow-y:auto;padding:10px;
+ background:#020d19;border:1px solid #14516a;border-radius:8px
 }
-.inputrow{display:flex;gap:8px;margin-top:12px}
+.msg{padding:10px;margin:8px 0;border-radius:8px;
+ white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.ai{background:#092d45;color:#c1f3ff}
+.user{background:#123d36;color:#c4ffdf;text-align:right}
+.inputrow{display:flex;gap:8px;margin-top:10px}
+input,textarea{
+ width:100%;padding:13px;background:#031424;color:white;
+ border:1px solid #12617c;border-radius:8px;font-size:14px
+}
 .inputrow input{flex:1;min-width:0}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.tool{text-align:left;min-height:65px}
+.tool b{display:block;color:#32dcff;margin-bottom:5px}
+footer{text-align:center;color:#527c8e;padding:25px;font-size:11px}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .tools{grid-template-columns:repeat(3,1fr)}
 }
-.stat{
- padding:15px;background:#062039;border:1px solid #075477;
- border-radius:9px;text-align:center;
-}
-.stat strong{display:block;color:#36dcff;font-size:20px;margin-bottom:7px}
-small{color:#83aebd}
-footer{text-align:center;padding:25px;color:#527b8e;font-size:11px}
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="logo">J.A.R.V.I.S.</div>
  <div class="status" id="status">● SYSTEM ONLINE</div>
 </header>
 
 <main>
- <h1>JARVIS ULTIMATE</h1>
- <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+<h1>JARVIS ULTRA AI</h1>
+<div class="sub">PERSONAL ARTIFICIAL INTELLIGENCE</div>
 
- <div class="reactor"><div class="core"></div></div>
+<div class="reactor"><div class="core"></div></div>
 
- <div class="controls">
-  <button class="mic" onclick="listen()">🎙 ACTIVATE VOICE</button>
-  <button onclick="stopVoice()">🔇 STOP VOICE</button>
-  <button onclick="greet()">⚡ SYSTEM CHECK</button>
- </div>
+<div class="controls">
+ <button class="primary" onclick="enableWake()">🎙 ENABLE HEY JARVIS</button>
+ <button onclick="listen()">🎤 SPEAK NOW</button>
+ <button onclick="stopAll()">■ STOP</button>
+ <button onclick="greet()">⚡ SYSTEM CHECK</button>
+</div>
 
- <div class="panel">
-  <h3>◈ SYSTEM DASHBOARD</h3>
-  <div class="grid">
-   <div class="stat"><strong id="clock">--:--:--</strong><small>LOCAL TIME</small></div>
-   <div class="stat"><strong id="date">--</strong><small>DATE</small></div>
-   <div class="stat"><strong>ONLINE</strong><small>INTERFACE STATUS</small></div>
-   <div class="stat"><strong id="voiceStatus">READY</strong><small>VOICE ENGINE</small></div>
-  </div>
- </div>
+<section class="panel">
+<h3>◈ LIVE DASHBOARD</h3>
+<div class="grid">
+ <div class="stat"><strong id="clock">--:--</strong><small>TIME</small></div>
+ <div class="stat"><strong id="date">--</strong><small>DATE</small></div>
+ <div class="stat"><strong id="voice">READY</strong><small>VOICE ENGINE</small></div>
+ <div class="stat"><strong id="brain">LOCAL</strong><small>AI BRAIN</small></div>
+</div>
+</section>
 
- <div class="panel">
-  <h3>◈ J.A.R.V.I.S. COMMUNICATION</h3>
-  <div id="output">
-   <div class="message jarvis">
-    J.A.R.V.I.S.: Good day! All interface systems are operational.
-    I am ready to assist you with your GitHub project.
-   </div>
-  </div>
-  <div class="inputrow">
-   <input id="command" placeholder="Ask JARVIS anything about GitHub..."
-    onkeydown="if(event.key==='Enter')sendMessage()">
-   <button onclick="sendMessage()">SEND</button>
-  </div>
- </div>
+<section class="panel">
+<h3>◈ JARVIS CONVERSATION</h3>
+<div id="chat" aria-live="polite">
+ <div class="msg ai">J.A.R.V.I.S.: Good day! Systems initialized. Say Hey JARVIS or type your command.</div>
+</div>
+<div class="inputrow">
+ <input id="command" placeholder="Ask JARVIS anything..."
+ onkeydown="if(event.key==='Enter')send()">
+ <button class="primary" onclick="send()">SEND</button>
+</div>
+</section>
 
- <div class="panel">
-  <h3>◈ QUICK COMMANDS</h3>
-  <div class="controls">
-   <button onclick="ask('How do I save my code?')">SAVE CODE</button>
-   <button onclick="ask('How do I deploy my website?')">DEPLOY</button>
-   <button onclick="ask('What is a GitHub repository?')">REPOSITORY</button>
-   <button onclick="ask('How do I open my live website?')">LIVE WEBSITE</button>
-   <button onclick="ask('How do I edit index.html?')">EDIT HTML</button>
-   <button onclick="ask('How do I troubleshoot GitHub Pages?')">TROUBLESHOOT</button>
-  </div>
- </div>
+<section class="panel">
+<h3>◈ QUICK ACTIONS</h3>
+<div class="tools">
+ <button class="tool" onclick="run('What time is it?')"><b>◷ TIME</b><small>Current time</small></button>
+ <button class="tool" onclick="run('What is today's date?')"><b>▦ DATE</b><small>Today's date</small></button>
+ <button class="tool" onclick="run('Open Google Maps')"><b>⌖ MAPS</b><small>Navigation</small></button>
+ <button class="tool" onclick="run('Open Google')"><b>◎ GOOGLE</b><small>Internet search</small></button>
+ <button class="tool" onclick="run('Open YouTube')"><b>▶ YOUTUBE</b><small>Videos</small></button>
+ <button class="tool" onclick="run('Open WhatsApp')"><b>✉ WHATSAPP</b><small>Messaging</small></button>
+ <button class="tool" onclick="run('Open phone dialer')"><b>☎ PHONE</b><small>Dialer</small></button>
+ <button class="tool" onclick="run('Open GitHub')"><b>⌘ GITHUB</b><small>Repositories</small></button>
+ <button class="tool" onclick="run('Explain artificial intelligence')"><b>🧠 KNOWLEDGE</b><small>General questions</small></button>
+</div>
+</section>
+
+<section class="panel">
+<h3>◈ TASK MANAGER</h3>
+<input id="task" placeholder="Enter your task">
+<button style="margin-top:9px" onclick="addTask()">ADD TASK</button>
+<ul id="tasks"></ul>
+</section>
+
+<section class="panel">
+<h3>◈ CODE ASSISTANT</h3>
+<textarea id="code" rows="5" placeholder="Paste your code here for analysis..."></textarea>
+<button style="margin-top:9px" onclick="analyze()">ANALYZE CODE WITH JARVIS</button>
+</section>
+
+<section class="panel">
+<h3>◈ AI CONNECTION</h3>
+<small id="connection">Advanced AI backend: Not connected</small>
+</section>
+
+<footer>J.A.R.V.I.S. ULTRA // YOUR PERSONAL DIGITAL ASSISTANT</footer>
 </main>
 
-<footer>J.A.R.V.I.S. ULTIMATE // PERSONAL ASSISTANT INTERFACE</footer>
-
 <script>
-const output=document.getElementById("output");
+
+// ===================================
+// CONFIGURATION
+// ===================================
+
+// Add your secure backend URL here later.
+// Never place your private AI API key in this file.
+const AI_ENDPOINT = "";
+
+let wakeEnabled=false;
+let wakeRecognition=null;
+let commandRecognition=null;
+let busy=false;
+let listeningForCommand=false;
+
+const chat=document.getElementById("chat");
 const command=document.getElementById("command");
-let recognition=null;
-let listening=false;
 
 function addMessage(text,type){
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=(type==="user"?"YOU: ":"J.A.R.V.I.S.: ")+text;
- output.appendChild(div);
- output.scrollTop=output.scrollHeight;
+ const el=document.createElement("div");
+ el.className="msg "+type;
+ el.textContent=(type==="user"?"YOU: ":"J.A.R.V.I.S.: ")+text;
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
 }
 
-function speak(text){
- if(!("speechSynthesis" in window))return;
+function speak(text,done){
+ if(!("speechSynthesis" in window)){
+  if(done)done();
+  return;
+ }
  speechSynthesis.cancel();
  const speech=new SpeechSynthesisUtterance(text);
  speech.lang="en-IN";
  speech.rate=1;
- speech.pitch=0.95;
+ speech.onend=()=>{if(done)done()};
+ speech.onerror=()=>{if(done)done()};
  speechSynthesis.speak(speech);
 }
 
-function reply(text){
- addMessage(text,"jarvis");
- speak(text);
+function reply(text,voice=true,done){
+ addMessage(text,"ai");
+ if(voice)speak(text,done);
+ else if(done)done();
 }
 
-function ask(text){
+function run(text){
  command.value=text;
- sendMessage();
+ send();
 }
 
-function sendMessage(){
+function send(){
  const text=command.value.trim();
- if(!text)return;
- addMessage(text,"user");
+ if(!text||busy)return;
  command.value="";
+ addMessage(text,"user");
  processCommand(text);
 }
 
-function processCommand(text){
+// ===================================
+// COMMAND ENGINE
+// ===================================
+
+async function processCommand(text){
  const q=text.toLowerCase();
 
- if(q.includes("hello")||q.includes("hi jarvis")){
-  reply("Hello! I am JARVIS. How may I assist you today?");
+ // TIME
+ if(q.includes("time")){
+  reply("The current time is "+new Date().toLocaleTimeString("en-IN")+".");
+  return;
  }
- else if(q.includes("save")||q.includes("commit")){
-  reply("To save your code, open index.html in your GitHub repository, tap the pencil icon, make your changes, select Commit changes, enter a commit message, and confirm the commit.");
+
+ // DATE
+ if(q.includes("date")||q.includes("today")){
+  reply("Today is "+new Date().toLocaleDateString("en-IN",{
+   weekday:"long",day:"numeric",month:"long",year:"numeric"
+  })+".");
+  return;
  }
- else if(q.includes("deploy")||q.includes("publish")){
-  reply("Open your repository Settings, select Pages, choose Deploy from a branch, select main and root, and press Save. Wait for the deployment to finish.");
+
+ // MAPS AND NAVIGATION
+ if(q.includes("maps")||q.includes("navigate")||
+    q.includes("directions")||q.includes("take me to")||
+    q.includes("route to")){
+  let destination=text.replace(
+   /hey jarvis|jarvis|open google maps|open maps|google maps|maps|navigate to|take me to|directions to|direction to|route to|find route to/gi,""
+  ).trim();
+
+  if(!destination){
+   reply("Where would you like to go? Please say a destination.");
+   return;
+  }
+
+  openURL("https://www.google.com/maps/dir/?api=1&destination="+
+   encodeURIComponent(destination)+"&travelmode=driving");
+  reply("Opening Google Maps directions to "+destination+".");
+  return;
  }
- else if(q.includes("repository")){
-  reply("A GitHub repository is a place where your project files and code are stored. Your JARVIS project is in your JARVIS ULTIMATE repository.");
+
+ // GOOGLE SEARCH
+ if(q.startsWith("search for ")||q.startsWith("google ")){
+  let query=text.replace(/^search for |^google /i,"");
+  openURL("https://www.google.com/search?q="+encodeURIComponent(query));
+  reply("Searching Google for "+query+".");
+  return;
  }
- else if(q.includes("live website")||q.includes("open my website")){
-  reply("After GitHub Pages deployment succeeds, visit your repository Settings, then Pages, and tap Visit site.");
+
+ // OPEN APPLICATIONS
+ if(q.includes("open youtube")){
+  openURL("https://www.youtube.com");
+  reply("Opening YouTube.");
+  return;
  }
- else if(q.includes("index.html")||q.includes("edit html")){
-  reply("Open your repository, tap index.html, then tap the pencil icon to edit your website code.");
+
+ if(q.includes("open google")){
+  openURL("https://www.google.com");
+  reply("Opening Google.");
+  return;
  }
- else if(q.includes("troubleshoot")||q.includes("error")){
-  reply("Check the Actions tab for deployment errors. Confirm that index.html is in the root folder and that GitHub Pages uses the main branch.");
+
+ if(q.includes("open whatsapp")){
+  openURL("https://wa.me/");
+  reply("Opening WhatsApp.");
+  return;
  }
- else if(q.includes("time")){
-  reply("The current time is "+new Date().toLocaleTimeString());
+
+ if(q.includes("open phone")||q.includes("dialer")){
+  window.location.href="tel:";
+  reply("Opening phone dialer if supported.");
+  return;
  }
- else if(q.includes("date")){
-  reply("Today is "+new Date().toLocaleDateString());
+
+ if(q.includes("open github")){
+  openURL("https://github.com");
+  reply("Opening GitHub.");
+  return;
  }
- else if(q.includes("who are you")||q.includes("your name")){
-  reply("I am JARVIS, your personal digital assistant interface.");
+
+ if(q.includes("open camera")){
+  reply("Please open your Android Camera application. A normal webpage cannot reliably launch every device camera.");
+  return;
  }
- else if(q.includes("thank")){
-  reply("Always happy to help. At your service!");
+
+ // GITHUB GUIDANCE
+ if(q.includes("deploy")||q.includes("github pages")){
+  reply("Open your GitHub repository, go to Settings, then Pages. Select Deploy from a branch, main and root, then Save. Check Actions for deployment.");
+  return;
  }
- else if(q.includes("help")){
-  reply("I can guide you through saving code, editing HTML, GitHub repositories, GitHub Pages deployment and basic troubleshooting. Try one of the quick commands.");
+
+ if(q.includes("save code")||q.includes("commit")){
+  reply("Open index.html, tap Edit, make your changes, tap Commit changes, enter a message and confirm.");
+  return;
  }
- else{
-  reply("I do not have an answer for that yet. I can currently help with GitHub saving, editing, repositories, deployment and troubleshooting. For other questions, connect a secure AI backend.");
+
+ // TASK PLANNER AND CODING
+ if(q.includes("plan")||q.includes("complex")||
+    q.includes("write code")||q.includes("create website")||
+    q.includes("explain")||q.includes("what is")||
+    q.includes("who is")||q.includes("how do")){
+  if(AI_ENDPOINT){
+   await askAI(text);
+  }else{
+   reply("This task needs my advanced AI brain. Connect the secure AI backend to enable intelligent reasoning, coding and general knowledge.");
+  }
+  return;
+ }
+
+ if(AI_ENDPOINT){
+  await askAI(text);
+ }else{
+  reply("I can currently handle time, date, Maps, Google search, supported app shortcuts and GitHub instructions. My advanced AI brain is not connected yet.");
  }
 }
 
-function greet(){
- reply("System check complete. The JARVIS interface is online. Voice and GitHub guidance modules are ready.");
+function openURL(url){
+ window.open(url,"_blank");
 }
+
+// ===================================
+// VOICE COMMAND MODE
+// ===================================
 
 function listen(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  reply("Voice recognition is not supported by this browser. Please try a supported browser or use the text box.");
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+  reply("Speech recognition is not supported. Please use Chrome and allow microphone access.");
   return;
  }
- if(listening){
-  recognition.stop();
-  return;
- }
- recognition=new SpeechRecognition();
- recognition.lang="en-IN";
- recognition.continuous=false;
- recognition.interimResults=false;
- recognition.onstart=()=>{
-  listening=true;
-  document.getElementById("voiceStatus").textContent="LISTENING";
+
+ stopCommandRecognition();
+
+ commandRecognition=new Speech();
+ commandRecognition.lang="en-IN";
+ commandRecognition.continuous=false;
+ commandRecognition.interimResults=false;
+
+ commandRecognition.onstart=()=>{
+  listeningForCommand=true;
+  document.getElementById("voice").textContent="LISTENING";
   document.getElementById("status").textContent="● LISTENING";
  };
- recognition.onresult=(event)=>{
-  command.value=event.results[0][0].transcript;
-  sendMessage();
+
+ commandRecognition.onresult=e=>{
+  command.value=e.results[0][0].transcript;
+  send();
  };
- recognition.onerror=()=>{
-  document.getElementById("status").textContent="● VOICE ERROR";
+
+ commandRecognition.onend=()=>{
+  listeningForCommand=false;
+  document.getElementById("voice").textContent="READY";
+  document.getElementById("status").textContent="● ONLINE";
+
+  if(wakeEnabled){
+   setTimeout(startWakeRecognition,1000);
+  }
  };
- recognition.onend=()=>{
-  listening=false;
-  document.getElementById("voiceStatus").textContent="READY";
-  document.getElementById("status").textContent="● SYSTEM ONLINE";
+
+ commandRecognition.onerror=()=>{
+  listeningForCommand=false;
+  document.getElementById("voice").textContent="READY";
  };
- recognition.start();
+
+ try{commandRecognition.start();}
+ catch(e){reply("Please try voice activation again.",false);}
 }
 
-function stopVoice(){
- if(recognition&&listening)recognition.stop();
+function stopCommandRecognition(){
+ if(commandRecognition){
+  try{commandRecognition.onend=null;commandRecognition.stop();}
+  catch(e){}
+ }
+ listeningForCommand=false;
+}
+
+// ===================================
+// HEY JARVIS WAKE WORD
+// ===================================
+
+function enableWake(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+  reply("Wake word recognition is not supported by this browser.");
+  return;
+ }
+
+ if(wakeEnabled)return;
+
+ wakeEnabled=true;
+ document.getElementById("status").textContent="● WAKE WORD READY";
+ reply("Wake word mode activated. Say Hey JARVIS to speak to me.",true,()=>{
+  startWakeRecognition();
+ });
+}
+
+function startWakeRecognition(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!wakeEnabled||listeningForCommand)return;
+ if(speechSynthesis.speaking)return;
+
+ try{
+  if(wakeRecognition){
+   wakeRecognition.onend=null;
+   wakeRecognition.stop();
+  }
+ }catch(e){}
+
+ wakeRecognition=new Speech();
+ wakeRecognition.lang="en-IN";
+ wakeRecognition.continuous=true;
+ wakeRecognition.interimResults=false;
+
+ wakeRecognition.onresult=e=>{
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   if(!e.results[i].isFinal)continue;
+
+   const heard=e.results[i][0].transcript.toLowerCase();
+
+   if(heard.includes("hey jarvis")||heard.includes("hey jervis")){
+    try{wakeRecognition.stop();}catch(e){}
+
+    document.getElementById("status").textContent="● ACTIVATED";
+
+    reply("Yes, I am listening. What can I do for you?",true,()=>{
+     if(wakeEnabled)listen();
+    });
+    return;
+   }
+  }
+ };
+
+ wakeRecognition.onerror=()=>{
+  document.getElementById("status").textContent="● WAKE WORD INTERRUPTED";
+ };
+
+ wakeRecognition.onend=()=>{
+  if(wakeEnabled&&!listeningForCommand&&!speechSynthesis.speaking){
+   setTimeout(startWakeRecognition,1200);
+  }
+ };
+
+ try{wakeRecognition.start();}
+ catch(e){}
+}
+
+function disableWake(){
+ wakeEnabled=false;
+ try{
+  if(wakeRecognition){
+   wakeRecognition.onend=null;
+   wakeRecognition.stop();
+  }
+ }catch(e){}
+
+ stopCommandRecognition();
+ stopAll();
+ document.getElementById("status").textContent="● WAKE WORD OFF";
+}
+
+function stopAll(){
+ disableWakeInternal();
+ stopCommandRecognition();
  if("speechSynthesis" in window)speechSynthesis.cancel();
+ document.getElementById("voice").textContent="READY";
+ document.getElementById("status").textContent="● ONLINE";
+}
+
+function disableWakeInternal(){
+ wakeEnabled=false;
+ try{
+  if(wakeRecognition){
+   wakeRecognition.onend=null;
+   wakeRecognition.stop();
+  }
+ }catch(e){}
+}
+
+// ===================================
+// SECURE AI BACKEND
+// ===================================
+
+async function askAI(text){
+ busy=true;
+ document.getElementById("brain").textContent="THINKING";
+
+ try{
+  const response=await fetch(AI_ENDPOINT,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:text})
+  });
+
+  if(!response.ok)throw new Error("Server error");
+
+  const data=await response.json();
+  if(typeof data.reply!=="string")throw new Error("Invalid response");
+
+  reply(data.reply);
+  document.getElementById("brain").textContent="ONLINE";
+
+ }catch(error){
+  reply("My AI server is unavailable. Please check the backend connection.",false);
+  document.getElementById("brain").textContent="OFFLINE";
+ }finally{
+  busy=false;
+ }
+}
+
+// ===================================
+// CODE ANALYSIS
+// ===================================
+
+function analyze(){
+ const code=document.getElementById("code").value.trim();
+ if(!code){
+  reply("Please paste your code first.");
+  return;
+ }
+
+ if(AI_ENDPOINT){
+  sendAIAnalysis(code);
+ }else{
+  reply("Your code contains "+code.length+" characters and "+code.split("\n").length+" lines. Connect the AI brain for detailed debugging.");
+ }
+}
+
+async function sendAIAnalysis(code){
+ await askAI("Analyze, debug and explain this code:\n"+code);
+}
+
+// ===================================
+// TASK MANAGER
+// ===================================
+
+function addTask(){
+ const input=document.getElementById("task");
+ if(!input.value.trim())return;
+
+ const li=document.createElement("li");
+ const label=document.createElement("span");
+ label.textContent=input.value+" ";
+
+ const done=document.createElement("button");
+ done.textContent="DONE";
+ done.onclick=()=>li.remove();
+
+ li.append(label,done);
+ document.getElementById("tasks").appendChild(li);
+ input.value="";
+}
+
+// ===================================
+// SYSTEM AND CLOCK
+// ===================================
+
+function greet(){
+ reply("All interface systems are operational. Voice assistant ready. Maps and GitHub shortcuts available. Advanced AI status: "+(AI_ENDPOINT?"configured":"not connected")+".");
 }
 
 function updateClock(){
  const now=new Date();
- document.getElementById("clock").textContent=now.toLocaleTimeString();
- document.getElementById("date").textContent=now.toLocaleDateString();
+ document.getElementById("clock").textContent=now.toLocaleTimeString("en-IN");
+ document.getElementById("date").textContent=now.toLocaleDateString("en-IN");
 }
+
 updateClock();
 setInterval(updateClock,1000);
+
 </script>
 </body>
 </html>
